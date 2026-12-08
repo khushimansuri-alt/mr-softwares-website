@@ -83,7 +83,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             <ul className="mt-7 space-y-3.5">
               {p.features.map((f) => (
                 <li key={f} className="flex gap-3 text-[16px] text-ink">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-gradient text-white">
                     <Check className="size-3" aria-hidden />
                   </span>
                   {f}
@@ -114,7 +114,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <Link
                   key={s.slug}
                   to={`/services/${s.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line hover:text-brand-600 hover:ring-brand-400"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line transition-colors hover:text-brand-700 hover:ring-brand-500/60"
                 >
                   <s.icon className="size-4 text-brand-500" aria-hidden /> {s.title}
                 </Link>

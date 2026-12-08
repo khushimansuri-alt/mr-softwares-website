@@ -54,7 +54,7 @@ export function Terms() {
                 onClick={() => setTab(i)}
                 className={cn(
                   "rounded-full px-5 py-2 text-sm font-semibold transition-all",
-                  tab === i ? "bg-navy-900 text-white" : "bg-white text-mute ring-1 ring-line hover:text-brand-600",
+                  tab === i ? "bg-navy-900 text-white" : "bg-white text-mute ring-1 ring-line hover:text-brand-700",
                 )}
               >
                 {x.tab}

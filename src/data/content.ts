@@ -237,7 +237,7 @@ export const products: Product[] = [
     url: "https://eschoolapp.in/",
     urlLabel: "eschoolapp.in",
     logo: "eschool",
-    accent: "from-brand-500 to-accent-cyan",
+    accent: "from-brand-500 to-brand-coral",
     platforms: "Android · Apple · Windows",
   },
   {
@@ -256,7 +256,7 @@ export const products: Product[] = [
     url: "https://scsapp.in/",
     urlLabel: "scsapp.in",
     logo: "scs",
-    accent: "from-accent-violet to-brand-500",
+    accent: "from-brand-600 to-brand-400",
     platforms: "Android",
   },
   {
@@ -276,7 +276,7 @@ export const products: Product[] = [
     url: "https://shramdoot.in/",
     urlLabel: "shramdoot.in",
     logo: "shramdoot",
-    accent: "from-accent-cyan to-brand-600",
+    accent: "from-brand-500 to-brand-400",
   },
   {
     slug: "waahapp",
@@ -295,7 +295,7 @@ export const products: Product[] = [
     url: "https://waahapp.in/",
     urlLabel: "waahapp.in",
     logo: "waahapp",
-    accent: "from-emerald-400 to-accent-cyan",
+    accent: "from-brand-coral to-brand-500",
   },
 ];
 

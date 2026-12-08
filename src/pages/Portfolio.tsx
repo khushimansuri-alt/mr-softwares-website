@@ -43,7 +43,7 @@ export function Portfolio() {
                 onClick={() => setF(x)}
                 className={cn(
                   "rounded-full px-5 py-2 text-sm font-semibold transition-all",
-                  f === x ? "bg-navy-900 text-white shadow-lg" : "bg-white text-mute ring-1 ring-line hover:text-brand-600 hover:ring-brand-400",
+                  f === x ? "bg-navy-900 text-white shadow-lg" : "bg-white text-mute ring-1 ring-line hover:text-brand-700 hover:ring-brand-500/50",
                 )}
               >
                 {x}
@@ -133,7 +133,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                         className="group block h-full rounded-2xl border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-1 hover:border-brand-200"
                       >
                         <div className="text-xs font-bold tracking-wide text-ink uppercase">{l.label}</div>
-                        <div className="mt-2 flex items-center gap-1 text-sm font-semibold text-brand-600">
+                        <div className="mt-2 flex items-center gap-1 text-sm font-semibold text-brand-700">
                           {l.note} <ExternalLink className="size-3.5" aria-hidden />
                         </div>
                       </a>
@@ -152,7 +152,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                       {a.img ? (
                         <Pic name={a.img} alt={`${a.title} logo`} className="size-12 object-contain" />
                       ) : (
-                        <span className="grid size-12 place-items-center rounded-xl bg-brand-50 font-display text-xl font-extrabold text-brand-600">∑</span>
+                        <span className="grid size-12 place-items-center rounded-xl bg-brand-50 font-display text-xl font-extrabold text-brand-700">∑</span>
                       )}
                       <h3 className="mt-4 text-lg font-bold text-ink">{a.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-mute">{a.body}</p>
@@ -164,12 +164,12 @@ export function ProjectDetail({ slug }: { slug: string }) {
 
             {testimonial && (
               <Reveal>
-                <figure className="rounded-3xl bg-navy-900 p-8 text-white">
-                  <Quote className="size-8 text-accent-cyan" aria-hidden />
-                  <blockquote className="mt-4 text-[17px] leading-relaxed text-brand-100/90">“{testimonial.quote}”</blockquote>
+                <figure className="rounded-2xl border border-navy-700 bg-navy-900 p-8 text-white">
+                  <Quote className="size-8 text-brand-400" aria-hidden />
+                  <blockquote className="mt-4 text-[17px] leading-relaxed text-slate-200">“{testimonial.quote}”</blockquote>
                   <figcaption className="mt-5 text-sm">
-                    <span className="font-display font-bold">{testimonial.name}</span>
-                    <span className="text-brand-100/60"> · {testimonial.role}</span>
+                    <span className="font-display font-bold text-white">{testimonial.name}</span>
+                    <span className="text-slate-300"> · {testimonial.role}</span>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -195,7 +195,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                   {cs?.tags && (
                     <div className="flex flex-wrap gap-2">
                       {cs.tags.map((t) => (
-                        <span key={t} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">
+                        <span key={t} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200/70">
                           {t}
                         </span>
                       ))}
@@ -230,7 +230,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
             ))}
           </div>
           <p className="mt-10 text-center text-sm text-mute">
-            Looking for something similar? <Link to="/contact" className="font-semibold text-brand-600">Let's talk →</Link>
+            Looking for something similar? <Link to="/contact" className="font-semibold text-brand-700 hover:text-brand-500">Let's talk →</Link>
           </p>
         </Container>
       </Section>

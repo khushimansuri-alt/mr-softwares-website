@@ -8,12 +8,12 @@ import { cn } from "@/utils/cn";
 export function Logo({ light }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="MR Softwares – home">
-      <Pic name="logo" alt="MR Softwares logo" eager width={40} height={40} className="size-10 rounded-xl shadow-md ring-1 ring-white/20" />
+      <Pic name="logo" alt="MR Softwares logo" eager width={40} height={40} className="size-10 rounded-xl shadow-md ring-1 ring-white/15" />
       <span className="leading-none">
         <span className={cn("block font-display text-lg font-extrabold tracking-tight", light ? "text-white" : "text-ink")}>
           MR Softwares
         </span>
-        <span className={cn("mt-1 block text-[10px] font-semibold tracking-[0.2em] uppercase", light ? "text-brand-200/70" : "text-mute")}>
+        <span className={cn("mt-1 block text-[10px] font-semibold tracking-[0.2em] uppercase", light ? "text-slate-300" : "text-mute")}>
           Ujjain · India
         </span>
       </span>
@@ -32,7 +32,7 @@ export default function Header() {
   const closeTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const on = () => setScrolled(window.scrollY > 12);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -61,7 +61,6 @@ export default function Header() {
     };
   }, [mobile]);
 
-  const solid = scrolled || mobile;
   const enter = (m: MenuKey) => {
     window.clearTimeout(closeTimer.current);
     setOpen(m);
@@ -72,9 +71,9 @@ export default function Header() {
 
   const linkCls = (active: boolean) =>
     cn(
-      "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-      solid ? "text-ink/80 hover:text-brand-600" : "text-white/80 hover:text-white",
-      active && (solid ? "text-brand-600" : "text-white"),
+      "relative rounded-full px-3.5 py-2 text-sm font-medium text-slate-200 transition-colors hover:text-white",
+      active &&
+        "font-semibold text-white after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-gradient",
     );
 
   const is = (p: string) => (p === "/" ? path === "/" : path === p || path.startsWith(p + "/"));
@@ -98,12 +97,14 @@ export default function Header() {
       </a>
       <div
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          solid ? "border-b border-line bg-white/85 shadow-[0_8px_30px_-18px_rgba(11,20,55,0.25)] backdrop-blur-xl" : "bg-transparent",
+          "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-300",
+          scrolled || mobile
+            ? "border-navy-700 bg-navy-900/95 shadow-[0_12px_36px_-18px_rgba(10,15,44,0.8)]"
+            : "border-navy-700/60 bg-navy-900/80",
         )}
       >
         <Container className="flex h-[72px] items-center justify-between gap-4">
-          <Logo light={!solid} />
+          <Logo light />
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             <Link to="/" className={linkCls(path === "/")}>
@@ -133,20 +134,20 @@ export default function Header() {
                   )}
                 >
                   {m === "services" ? (
-                    <div className="w-[640px] rounded-2xl border border-line bg-white p-3 shadow-[0_30px_80px_-20px_rgba(11,20,55,0.35)]">
+                    <div className="w-[640px] rounded-2xl border border-navy-700 bg-navy-900 p-3 text-white shadow-[0_30px_80px_-20px_rgba(10,15,44,0.85)]">
                       <ul className="grid grid-cols-2 gap-1">
                         {services.map((s) => (
                           <li key={s.slug}>
                             <Link
                               to={`/services/${s.slug}`}
-                              className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-brand-50"
+                              className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-navy-800"
                             >
-                              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-500 group-hover:text-white">
+                              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-brand-500/15 text-brand-400 transition-colors group-hover:bg-brand-gradient group-hover:text-white">
                                 <s.icon className="size-[18px]" aria-hidden />
                               </span>
                               <span>
-                                <span className="block text-sm font-semibold text-ink">{s.title}</span>
-                                <span className="mt-0.5 line-clamp-1 block text-xs text-mute">{s.short}</span>
+                                <span className="block text-sm font-semibold text-white">{s.title}</span>
+                                <span className="mt-0.5 line-clamp-1 block text-xs text-slate-300">{s.short}</span>
                               </span>
                             </Link>
                           </li>
@@ -154,26 +155,26 @@ export default function Header() {
                       </ul>
                       <Link
                         to="/services"
-                        className="mt-2 flex items-center justify-between rounded-xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-700"
+                        className="mt-2 flex items-center justify-between rounded-xl bg-brand-gradient px-4 py-3 text-sm font-semibold text-white transition-all hover:brightness-105"
                       >
                         View all services <span aria-hidden>→</span>
                       </Link>
                     </div>
                   ) : (
-                    <div className="w-[380px] rounded-2xl border border-line bg-white p-3 shadow-[0_30px_80px_-20px_rgba(11,20,55,0.35)]">
+                    <div className="w-[380px] rounded-2xl border border-navy-700 bg-navy-900 p-3 text-white shadow-[0_30px_80px_-20px_rgba(10,15,44,0.85)]">
                       <ul className="space-y-1">
                         {products.map((p) => (
                           <li key={p.slug}>
                             <Link
                               to={`/products/${p.slug}`}
-                              className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-brand-50"
+                              className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-navy-800"
                             >
-                              <span className="grid h-11 w-14 shrink-0 place-items-center rounded-lg bg-mist p-1.5 ring-1 ring-line">
+                              <span className="grid h-11 w-14 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-white/15">
                                 <Pic name={p.logo} alt={`${p.name} logo`} className="max-h-full max-w-full object-contain" />
                               </span>
                               <span>
-                                <span className="block text-sm font-semibold text-ink">{p.name}</span>
-                                <span className="block text-xs text-mute">{p.category}</span>
+                                <span className="block text-sm font-semibold text-white">{p.name}</span>
+                                <span className="block text-xs text-slate-300">{p.category}</span>
                               </span>
                             </Link>
                           </li>
@@ -181,7 +182,7 @@ export default function Header() {
                       </ul>
                       <Link
                         to="/products"
-                        className="mt-2 flex items-center justify-between rounded-xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-700"
+                        className="mt-2 flex items-center justify-between rounded-xl bg-brand-gradient px-4 py-3 text-sm font-semibold text-white transition-all hover:brightness-105"
                       >
                         All products <span aria-hidden>→</span>
                       </Link>
@@ -201,16 +202,13 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
-              <Button to="/contact" size="md" variant={solid ? "primary" : "light"}>
+              <Button to="/contact" size="md" variant="primary">
                 Let's Talk
               </Button>
             </div>
             <button
               type="button"
-              className={cn(
-                "grid size-11 place-items-center rounded-full lg:hidden",
-                solid ? "text-ink hover:bg-brand-50" : "text-white hover:bg-white/10",
-              )}
+              className="grid size-11 place-items-center rounded-full text-white transition-colors hover:bg-navy-800 lg:hidden"
               aria-label={mobile ? "Close menu" : "Open menu"}
               aria-expanded={mobile}
               aria-controls="mobile-nav"
@@ -225,7 +223,7 @@ export default function Header() {
         <div
           id="mobile-nav"
           className={cn(
-            "overflow-y-auto border-t border-line bg-white transition-[max-height,opacity] duration-300 lg:hidden",
+            "overflow-y-auto border-t border-navy-700 bg-navy-900 text-white transition-[max-height,opacity] duration-300 lg:hidden",
             mobile ? "max-h-[calc(100dvh-72px)] opacity-100" : "max-h-0 opacity-0",
           )}
         >
@@ -236,7 +234,13 @@ export default function Header() {
                 { to: "/about-us", label: "About Us" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="block rounded-xl px-4 py-3 text-base font-semibold text-ink hover:bg-brand-50">
+                  <Link
+                    to={l.to}
+                    className={cn(
+                      "block rounded-xl px-4 py-3 text-base font-semibold hover:bg-navy-800",
+                      path === l.to ? "text-brand-400" : "text-white",
+                    )}
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -247,15 +251,15 @@ export default function Header() {
                     type="button"
                     aria-expanded={mobileSub === m}
                     onClick={() => setMobileSub(mobileSub === m ? null : m)}
-                    className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-semibold text-ink capitalize hover:bg-brand-50"
+                    className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-semibold text-white capitalize hover:bg-navy-800"
                   >
                     {m}
                     <ChevronDown className={cn("size-4 transition-transform", mobileSub === m && "rotate-180")} />
                   </button>
                   {mobileSub === m && (
-                    <ul className="mb-2 ml-4 space-y-0.5 border-l-2 border-brand-100 pl-3">
+                    <ul className="mb-2 ml-4 space-y-0.5 border-l-2 border-brand-500/50 pl-3">
                       <li>
-                        <Link to={`/${m}`} className="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-600">
+                        <Link to={`/${m}`} className="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-400">
                           All {m}
                         </Link>
                       </li>
@@ -263,7 +267,7 @@ export default function Header() {
                         <li key={s.slug}>
                           <Link
                             to={`/${m}/${s.slug}`}
-                            className="block rounded-lg px-3 py-2 text-sm text-ink/80 hover:bg-brand-50"
+                            className="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-navy-800 hover:text-white"
                           >
                             {"title" in s ? s.title : s.name}
                           </Link>
@@ -278,23 +282,29 @@ export default function Header() {
                 { to: "/contact", label: "Contact Us" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="block rounded-xl px-4 py-3 text-base font-semibold text-ink hover:bg-brand-50">
+                  <Link
+                    to={l.to}
+                    className={cn(
+                      "block rounded-xl px-4 py-3 text-base font-semibold hover:bg-navy-800",
+                      is(l.to) ? "text-brand-400" : "text-white",
+                    )}
+                  >
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="mt-4 grid gap-3 pb-4">
-              <Button to="/contact" size="lg" className="w-full">
+              <Button to="/contact" size="lg" variant="primary" className="w-full">
                 Let's Talk
               </Button>
               <a
                 href={company.whatsappChat}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-ink ring-1 ring-line"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-navy-700 bg-navy-800 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-500/60"
               >
-                <MessageCircle className="size-4 text-emerald-500" /> Chat on WhatsApp
+                <MessageCircle className="size-4 text-brand-400" /> Chat on WhatsApp
               </a>
             </div>
           </Container>

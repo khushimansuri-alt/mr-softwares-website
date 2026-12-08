@@ -1,8 +1,7 @@
-import { Quote } from "lucide-react";
 import { usePageMeta } from "@/lib/router";
 import { projects, testimonials } from "@/data/content";
-import { Container, PageHero, Reveal, Section, SectionHeading, Button } from "@/components/ui";
-import { CTABand, ProjectCard } from "@/components/blocks";
+import { Container, PageHero, Section, SectionHeading, Button } from "@/components/ui";
+import { CTABand, ProjectCard, TestimonialCard } from "@/components/blocks";
 
 export default function CaseStudies() {
   usePageMeta(
@@ -44,16 +43,7 @@ export default function CaseStudies() {
           <SectionHeading eyebrow="Testimonials" title={<>What our clients say</>} />
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
             {testimonials.map((t, i) => (
-              <Reveal key={t.name} delay={i * 90} className="h-full">
-                <figure className="flex h-full flex-col rounded-3xl border border-line bg-white p-7 shadow-card">
-                  <Quote className="size-8 text-brand-200" aria-hidden />
-                  <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-mute">“{t.quote}”</blockquote>
-                  <figcaption className="mt-6 border-t border-line pt-5">
-                    <span className="block font-display font-bold text-ink">{t.name}</span>
-                    <span className="block text-xs text-mute">{t.role}</span>
-                  </figcaption>
-                </figure>
-              </Reveal>
+              <TestimonialCard key={t.name} t={t} i={i} />
             ))}
           </div>
         </Container>

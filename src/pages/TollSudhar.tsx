@@ -42,7 +42,7 @@ export default function TollSudhar() {
           </Reveal>
           <Reveal delay={100}>
             <div className="relative mx-auto max-w-md">
-              <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-brand-500/20 to-accent-cyan/20 blur-2xl" />
+              <div className="absolute -inset-4 rounded-full bg-brand-500/12 blur-2xl" />
               <Pic name="toll1" alt="Illustration of a person with a magnifying glass questioning toll charges" className="relative w-full" />
             </div>
           </Reveal>
@@ -57,7 +57,7 @@ export default function TollSudhar() {
               href="https://en.calameo.com/read/004091208cd74c404f095?page=1"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline"
+              className="mt-4 inline-block text-sm font-semibold text-brand-700 hover:underline"
             >
               Read the news coverage ↗
             </a>
@@ -92,7 +92,7 @@ export default function TollSudhar() {
                   "अब आप सन्देश पढ़ने की अनुमति दें और जल्द ही आपको आपके त्रुटि वाले ट्रांजैक्शन दिखने लगते हैं।",
                 ].map((t, i) => (
                   <li key={i} className="flex gap-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-500 font-display text-sm font-bold text-white">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-gradient font-display text-sm font-bold text-white">
                       {i + 1}
                     </span>
                     <span className="text-[17px] leading-[1.8] text-mute">{t}</span>
@@ -119,7 +119,7 @@ export default function TollSudhar() {
             <div lang="hi">
               <h2 className="text-3xl font-extrabold text-ink sm:text-4xl">हम कौन हैं ?</h2>
               <p className="mt-5 text-lg leading-[1.9] text-mute">
-                एमआर सॉफ्टवेयर्स ने सितंबर 2015 को उज्जैन (एमपी) में अपना कार्य फ्रीगंज उज्जैन में शुरू किया। हम आपके व्यवसाय के लिए
+                एमआर सॉफ्टवेयर्स ने सितंबर 2008 को उज्जैन (एमपी) में अपना कार्य फ्रीगंज उज्जैन में शुरू किया। हम आपके व्यवसाय के लिए
                 विश्वसनीय समाधान तैयार करने के लिए अत्याधुनिक वेब और स्मार्टफोन एप्लीकेशन अथवा सॉफ्टवेयर विकसित करते हैं। आप नीचे दिए गए
                 बटन पर क्लिक करके हमारे बारे में अधिक पढ़ सकते हैं।
               </p>
@@ -140,7 +140,7 @@ export default function TollSudhar() {
             <div lang="hi" className="rounded-3xl border border-line bg-white p-8 shadow-card sm:p-10">
               <h2 className="text-3xl font-extrabold text-ink">सामान्य प्रश्न</h2>
               <h3 className="mt-6 flex items-start gap-3 font-display text-lg font-bold text-ink">
-                <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
+                <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-gradient text-white">
                   <Check className="size-3.5" aria-hidden />
                 </span>
                 टोल सुधार एप आपका किस तरह से सहयोग करेगा ?

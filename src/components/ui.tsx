@@ -25,7 +25,10 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
+    if (
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       setShown(true);
       return;
     }
@@ -36,7 +39,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -50,48 +53,21 @@ export function Reveal({
   );
 }
 
+/** Always renders the final value immediately (no mid-animation state) */
 export function Counter({
   to,
   suffix = "",
   plain = false,
-  duration = 1600,
 }: {
   to: number;
   suffix?: string;
   plain?: boolean;
   duration?: number;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || typeof IntersectionObserver === "undefined") {
-      setVal(to);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          const p = Math.min(1, (t - t0) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setVal(Math.round(to * eased));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to, duration]);
+  const formatted = plain ? String(to) : to.toLocaleString("en-IN");
   return (
-    <span ref={ref} aria-label={`${plain ? to : to.toLocaleString("en-IN")}${suffix}`}>
-      {plain ? val : val.toLocaleString("en-IN")}
+    <span className="tabular-nums" aria-label={`${formatted}${suffix}`}>
+      {formatted}
       {suffix}
     </span>
   );
@@ -108,17 +84,19 @@ type BtnProps = {
   external?: boolean;
   onClick?: () => void;
   type?: "button" | "submit";
+  disabled?: boolean;
 };
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-300 focus-visible:outline-offset-4 active:scale-[0.98]";
+  "group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
 const variants = {
   primary:
-    "bg-brand-500 text-white shadow-[0_8px_24px_-8px_rgba(47,107,255,0.7)] hover:bg-brand-600 hover:shadow-[0_14px_32px_-8px_rgba(47,107,255,0.8)] hover:-translate-y-0.5",
+    "bg-brand-gradient text-white shadow-[0_12px_28px_-8px_rgba(255,59,78,0.55)] hover:brightness-105 hover:shadow-[0_16px_34px_-8px_rgba(255,59,78,0.68)] hover:-translate-y-0.5",
   secondary:
-    "bg-white/10 text-white ring-1 ring-inset ring-white/25 backdrop-blur hover:bg-white/20 hover:-translate-y-0.5",
-  ghost: "bg-white text-ink ring-1 ring-inset ring-line hover:ring-brand-400 hover:text-brand-600 hover:-translate-y-0.5",
-  dark: "bg-navy-900 text-white hover:bg-navy-700 hover:-translate-y-0.5",
+    "border border-white/35 bg-white/[0.04] text-white backdrop-blur-sm hover:bg-white/[0.12] hover:border-white/60 hover:-translate-y-0.5",
+  ghost:
+    "border border-line bg-white text-ink hover:border-brand-500/60 hover:text-brand-700 hover:bg-brand-50/60 hover:-translate-y-0.5",
+  dark: "bg-navy-900 text-white hover:bg-navy-800 hover:-translate-y-0.5 shadow-sm",
   light: "bg-white text-navy-900 hover:bg-brand-50 hover:-translate-y-0.5 shadow-lg",
 };
 const sizes = { sm: "px-4 py-2 text-sm", md: "px-5 py-2.5 text-sm", lg: "px-7 py-3.5 text-[15px]" };
@@ -134,6 +112,7 @@ export function Button({
   external,
   onClick,
   type = "button",
+  disabled,
 }: BtnProps) {
   const cls = cn(base, variants[variant], sizes[size], className);
   const inner = (
@@ -164,7 +143,7 @@ export function Button({
       </a>
     );
   return (
-    <button type={type} onClick={onClick} className={cls}>
+    <button type={type} onClick={onClick} disabled={disabled} className={cls}>
       {inner}
     </button>
   );
@@ -176,11 +155,11 @@ export function Eyebrow({ children, dark }: { children: ReactNode; dark?: boolea
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide uppercase",
         dark
-          ? "bg-white/10 text-brand-200 ring-1 ring-inset ring-white/15"
-          : "bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100",
+          ? "bg-navy-800/90 text-brand-200 ring-1 ring-inset ring-navy-700"
+          : "bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/80",
       )}
     >
-      <span className={cn("size-1.5 rounded-full", dark ? "bg-accent-cyan" : "bg-brand-500")} />
+      <span className={cn("size-1.5 shrink-0 rounded-full", dark ? "bg-brand-400" : "bg-brand-500")} />
       {children}
     </span>
   );
@@ -206,14 +185,18 @@ export function SectionHeading({
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
       <H
         className={cn(
-          "mt-4 text-3xl leading-[1.1] font-extrabold sm:text-4xl lg:text-[44px]",
+          "mt-4 text-3xl leading-[1.16] font-extrabold sm:text-4xl lg:text-[44px]",
           dark ? "text-white" : "text-ink",
         )}
       >
         {title}
       </H>
+      <div
+        aria-hidden="true"
+        className={cn("mt-4 h-1 w-12 rounded-full bg-brand-gradient", align === "center" && "mx-auto")}
+      />
       {desc && (
-        <p className={cn("mt-4 text-base leading-relaxed sm:text-lg", dark ? "text-brand-100/80" : "text-mute")}>
+        <p className={cn("mt-4 text-base leading-relaxed sm:text-lg", dark ? "text-slate-300" : "text-mute")}>
           {desc}
         </p>
       )}
@@ -277,7 +260,7 @@ export function Pic({
 
 export function ArrowLink({ to, href, children, className }: { to?: string; href?: string; children: ReactNode; className?: string }) {
   const cls = cn(
-    "group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700",
+    "group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-500",
     className,
   );
   const arrow = <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />;
@@ -311,30 +294,29 @@ export function PageHero({
   crumbs?: { label: string; to?: string }[];
 }) {
   return (
-    <header className="relative isolate overflow-hidden bg-navy-950 pt-32 pb-16 text-white sm:pt-40 sm:pb-24">
+    <header className="relative isolate overflow-hidden bg-navy-900 pt-32 pb-20 text-white sm:pt-40 sm:pb-28">
       <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="bg-hero-glow absolute inset-0" />
         <div className="bg-grid absolute inset-0" />
-        <div className="absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand-500/25 blur-[120px]" />
-        <div className="absolute top-10 -right-40 h-[360px] w-[360px] rounded-full bg-accent-violet/25 blur-[110px]" />
       </div>
       <Container>
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-brand-200/70">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-300">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link to="/" className="hover:text-white">
+                <Link to="/" className="transition-colors hover:text-white">
                   Home
                 </Link>
               </li>
               {crumbs.map((c) => (
                 <li key={c.label} className="flex items-center gap-2">
-                  <span aria-hidden>/</span>
+                  <span aria-hidden className="text-slate-500">/</span>
                   {c.to ? (
-                    <Link to={c.to} className="hover:text-white">
+                    <Link to={c.to} className="transition-colors hover:text-white">
                       {c.label}
                     </Link>
                   ) : (
-                    <span className="text-white" aria-current="page">
+                    <span className="font-medium text-white" aria-current="page">
                       {c.label}
                     </span>
                   )}
@@ -345,11 +327,15 @@ export function PageHero({
         )}
         <div className="max-w-3xl">
           {eyebrow && <Eyebrow dark>{eyebrow}</Eyebrow>}
-          <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">{title}</h1>
-          {desc && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-brand-100/80">{desc}</p>}
+          <h1 className="mt-5 text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-6xl">{title}</h1>
+          {desc && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{desc}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
       </Container>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-white"
+      />
     </header>
   );
 }

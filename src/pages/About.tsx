@@ -43,7 +43,7 @@ export default function About() {
             />
             <Reveal delay={80}>
               <p className="mt-6 text-lg leading-relaxed text-mute">
-                MR Softwares started software operations in Sept, 2015 at Ujjain (MP). We pride ourselves in being a team of
+                MR Softwares started software operations in Sept, 2008 at Ujjain (MP). We pride ourselves in being a team of
                 highly motivated and dedicated professionals working on cutting-edge web and smartphone technologies to produce
                 reliable solutions for your business. Through all the years of our existence, we have developed a strong
                 presence in the Education, Law and Government verticals, and as of today, we are serving millions of users
@@ -58,7 +58,7 @@ export default function About() {
           </div>
           <Reveal delay={120}>
             <div className="relative">
-              <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-br from-brand-500/20 to-accent-cyan/20 blur-2xl" />
+              <div className="absolute -inset-3 rounded-[2.5rem] bg-brand-500/12 blur-2xl" />
               <Pic
                 name="about"
                 alt="Innovation idea board held up in front of a bokeh background"
@@ -73,13 +73,14 @@ export default function About() {
 
       {/* Milestones */}
       <Section tone="navy" className="overflow-hidden">
+        <div className="bg-hero-glow pointer-events-none absolute inset-0" />
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
         <Container className="relative">
           <SectionHeading dark eyebrow="Milestones" title={<>Our journey in numbers</>} />
           <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {milestones.map((m, i) => (
               <Reveal key={m.l} delay={i * 80} as="li">
-                <div className="h-full rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur">
+                <div className="h-full rounded-2xl border border-navy-700 bg-navy-800/85 p-6 backdrop-blur">
                   <div className="font-display text-4xl font-extrabold text-gradient">
                     <Counter
                       to={parseInt(m.v.replace(/\D/g, ""), 10)}
@@ -87,12 +88,12 @@ export default function About() {
                       plain={m.v === "2008"}
                     />
                   </div>
-                  <p className="mt-3 text-sm text-brand-100/80">{m.l}</p>
+                  <p className="mt-3 text-sm text-slate-300">{m.l}</p>
                 </div>
               </Reveal>
             ))}
             <Reveal delay={320} as="li">
-              <div className="h-full rounded-3xl bg-gradient-to-br from-brand-600 to-brand-500 p-6">
+              <div className="h-full rounded-2xl bg-brand-gradient p-6 text-white shadow-red">
                 <Clock className="size-8 text-white/90" aria-hidden />
                 <p className="mt-3 text-sm font-semibold">9 AM – 7 PM IST (+5:30 GMT) support</p>
               </div>
@@ -135,8 +136,8 @@ export default function About() {
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {aboutFaq.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 90} className="h-full">
-                <div className="h-full rounded-3xl border border-line bg-white p-7 shadow-card">
-                  <span className="font-display text-sm font-bold text-brand-500">0{i + 1}</span>
+                <div className="h-full rounded-2xl border border-line bg-white p-7 shadow-card">
+                  <span className="font-display text-sm font-bold text-brand-700">0{i + 1}</span>
                   <h3 className="mt-2 text-xl font-bold text-ink">{f.q}</h3>
                   <p className="mt-3 leading-relaxed text-mute">{f.a}</p>
                 </div>
@@ -154,15 +155,15 @@ export default function About() {
               <Reveal key={ind.title} delay={i * 70}>
                 <Link
                   to="/our-portfolio"
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-5 shadow-card transition-all hover:-translate-y-1 hover:border-brand-200"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-5 shadow-card transition-all hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-lift"
                 >
                   <span className="flex items-center gap-3 font-display font-bold text-ink">
-                    <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                    <span className="grid size-10 place-items-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-200/80 transition-colors group-hover:bg-brand-gradient group-hover:text-white group-hover:ring-transparent">
                       <ind.icon className="size-5" aria-hidden />
                     </span>
                     {ind.title}
                   </span>
-                  <ArrowUpRight className="size-4 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  <ArrowUpRight className="size-4 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-700" aria-hidden />
                 </Link>
               </Reveal>
             ))}
